@@ -1,0 +1,28 @@
+# Инициализация Alembic (уже сделано)
+alembic init alembic
+
+# Создание первой миграции (создание таблицы products)
+alembic revision --autogenerate -m "Create products table"
+
+# Применение миграции
+alembic upgrade head
+
+# Добавление тестовых записей (через Python)
+python -c "
+from app.database import SessionLocal
+from app.models import Product
+db = SessionLocal()
+db.add_all([
+    Product(title='Laptop', price=999.99, count=10),
+    Product(title='Mouse', price=29.99, count=50)
+])
+db.commit()
+print('Added 2 products')
+"
+
+# После добавления поля description в модель Product:
+# Создание второй миграции
+alembic revision --autogenerate -m "Add description column to products"
+
+# Применение миграции
+alembic upgrade head
